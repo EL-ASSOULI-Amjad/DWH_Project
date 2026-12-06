@@ -1,0 +1,58 @@
+<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="4/12/2026 4:50:17 PM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="DESKTOP-0Q2K5OT"
+  DTS:CreatorName="DESKTOP-0Q2K5OT\User"
+  DTS:DTSID="{15BD8EB1-9E6D-4C36-9A6C-5C95A886472C}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1016.0"
+  DTS:LocaleID="1033"
+  DTS:ObjectName="Load_Dim_Time"
+  DTS:PackageType="5"
+  DTS:VersionBuild="4"
+  DTS:VersionGUID="{05248357-45E5-487E-BA65-F2938FF9EECC}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Execute SQL Task"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{F840141E-85C7-4A95-9186-985AD3C74230}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Execute SQL Task"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{732B0D41-3B06-4D14-BE2C-8BFACC7C4DA0}"
+          SQLTask:SqlStatementSource="DECLARE @h INT = 0;&#xA;WHILE @h &lt; 24&#xA;BEGIN&#xA;    IF NOT EXISTS (SELECT 1 FROM TrafficMonitor_DWH.dbo.Dim_Time WHERE TimeKey = @h)&#xA;    BEGIN&#xA;        INSERT INTO Dim_Time(TimeKey, Hour_of_Day, Period, Is_Peak_Hour)&#xA;        VALUES(@h, @h,&#xA;            CASE&#xA;                WHEN @h BETWEEN 6  AND 11 THEN 'Morning'&#xA;                WHEN @h BETWEEN 12 AND 17 THEN 'Afternoon'&#xA;                ELSE 'Night'&#xA;            END,&#xA;            CASE WHEN @h IN (7,8,9,17,18,19) THEN 1 ELSE 0 END);&#xA;    END&#xA;    SET @h = @h + 1;&#xA;END" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
+        <NodeLayout
+          Size="164.8,41.6"
+          Id="Package\Execute SQL Task"
+          TopLeft="221.666654555334,74.5333328150378" />
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

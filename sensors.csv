@@ -1,0 +1,11 @@
+Sensor_ID,District,Intersection_Type,Status
+SENS-001,Downtown,Four-Way,Active
+SENS-002,Suburbs,Roundabout,Active
+SENS-003,Uptown,Roundabout,Active
+SENS-004,Downtown,Four-Way,Active
+SENS-005,University Campus,Highway Exit,Active
+SENS-006,Downtown,Four-Way,Active
+SENS-007,Downtown,Roundabout,Active
+SENS-008,Uptown,Four-Way,Active
+SENS-009,University Campus,Roundabout,Active
+SENS-010,University Campus,Highway Exit,Active

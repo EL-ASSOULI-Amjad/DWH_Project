@@ -1,0 +1,5 @@
+Model_ID,Version_Number,Algorithm_Type,Deployment_Date,Status
+TRF-V1.0,v1.0,Random Forest,2025-11-01,Deprecated
+TRF-V1.1,v1.1,Random Forest,2025-12-01,Deprecated
+TRF-V1.2,v1.2,Gradient Boosting,2026-01-15,Retrained
+TRF-V2.0,v2.0,Gradient Boosting,2026-02-15,Active

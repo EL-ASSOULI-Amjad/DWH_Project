@@ -1,0 +1,12 @@
+﻿<?xml version="1.0"?>
+<DTS:ConnectionManager xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:ObjectName="DWH"
+  DTS:DTSID="{732B0D41-3B06-4D14-BE2C-8BFACC7C4DA0}"
+  DTS:CreationName="OLEDB">
+  <DTS:ObjectData>
+    <DTS:ConnectionManager
+      DTS:ConnectRetryCount="1"
+      DTS:ConnectRetryInterval="5"
+      DTS:ConnectionString="Data Source=localhost;Initial Catalog=TrafficMonitor_DWH;Provider=SQLNCLI11.1;Integrated Security=SSPI;Application Name=SSIS-TrafficMonitor_ETL-{732B0D41-3B06-4D14-BE2C-8BFACC7C4DA0}localhost.TrafficMonitor_DWH;Auto Translate=False;" />
+  </DTS:ObjectData>
+</DTS:ConnectionManager>
